@@ -1,0 +1,29 @@
+name: Rename to index.html
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/rename-to-index.yml
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace index.html with new version
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -f "2026nian-zui-hou-yi-ge-yue-yao-liu-yi-de-wen-rou-xin-hao-xin-ban.html" ]; then
+            git rm index.html
+            git mv 2026nian-zui-hou-yi-ge-yue-yao-liu-yi-de-wen-rou-xin-hao-xin-ban.html index.html
+          fi
+          git rm --ignore-unmatch .github/workflows/rename-to-index.yml
+          git status --short
+          git commit -m "Rename new version to index.html" || echo "nothing to commit"
+          git push
